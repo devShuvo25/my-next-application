@@ -1,6 +1,11 @@
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./componetns/Navbar";
+import Footer from "./componetns/Footer";
+import { SessionProvider } from "next-auth/react";
+import SessionWrapper from "./sessionWrapper";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,8 +28,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased text-black`}
       >
+        <SessionWrapper>
+
         <Navbar/>
         {children}
+        <Footer/>
+        </SessionWrapper>
       </body>
     </html>
   );

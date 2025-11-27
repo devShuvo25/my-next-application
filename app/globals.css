@@ -19,8 +19,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ededed;
+    
   }
 }
 
@@ -30,5 +30,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 .my-btn{
-  @apply btn bg-[#FF9900] text-black border-[#e17d00]
+  @apply btn bg-[#FF6D1F] text-white border-[#e17d00]
+}
+.text-primary{
+  @apply text-[#FF6D1F]
 }
