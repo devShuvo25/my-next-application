@@ -3,9 +3,12 @@ import Newsletter from "./componetns/NewsLater";
 import ProductsCard from "./componetns/Card";
 
 export default async function Home() {
-  const res = await fetch("https://server-orcin-sigma.vercel.app/products", {
-    cache: "no-store",
-  });
+  const res = await fetch(
+    "https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/products",
+    {
+      cache: "no-store",
+    }
+  );
   const products = await res.json();
 
   return (

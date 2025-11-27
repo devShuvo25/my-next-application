@@ -2,7 +2,9 @@ import React from "react";
 import ProductsCard from "../../componetns/Card";
 
 const page = async () => {
-  const res = await fetch("https://server-orcin-sigma.vercel.app/products");
+  const res = await fetch(
+    "https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/products"
+  );
   const products = await res.json();
   return (
     <div className="p-5">

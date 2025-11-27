@@ -4,11 +4,23 @@ import Image from "next/image";
 
 export default async function ProductDetails({ params }) {
   const { _id } = await params;
-  const res = await fetch(`https://server-orcin-sigma.vercel.app/current-product/${_id}`, {
-    cache: "no-store",
-  });
+  const res = await fetch(
+    `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/current-product/${_id}`,
+    {
+      cache: "no-store",
+    }
+  );
   const product = await res.json();
-  const { title, image, description, category, ratings, rivew, price, feedback } = product;
+  const {
+    title,
+    image,
+    description,
+    category,
+    ratings,
+    rivew,
+    price,
+    feedback,
+  } = product;
 
   return (
     <div className="mx-auto p-4  my-5 sm:p-6 lg:p-10 space-y-10 max-w-7xl">

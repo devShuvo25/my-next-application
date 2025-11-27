@@ -33,7 +33,7 @@ const AddTocart = ({_id}) => {
         if (result.isConfirmed) {
           try {
             const res = await fetch(
-              `https://server-orcin-sigma.vercel.app/user/${_id}`,
+              `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/user/${_id}`,
               {
                 method: "POST",
                 headers: {

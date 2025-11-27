@@ -12,9 +12,12 @@ const CartPage = () => {
   const router = useRouter();
 
   useEffect(() => {
-    fetch(`https://server-orcin-sigma.vercel.app/my-products?email=${email}`, {
-      cache: "no-store",
-    })
+    fetch(
+      `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/my-products?email=${email}`,
+      {
+        cache: "no-store",
+      }
+    )
       .then((res) => res.json())
       .then((data) => setProducts(data));
   }, [email]);
@@ -24,7 +27,7 @@ const CartPage = () => {
     if (!confirmDelete) return;
 
     await fetch(
-      `https://server-orcin-sigma.vercel.app/user-feedback/${id}/${email}`,
+      `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/user-feedback/${id}/${email}`,
       {
         method: "DELETE",
       }
