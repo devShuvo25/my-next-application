@@ -23,9 +23,12 @@ const CartPage = () => {
     const confirmDelete = window.confirm("Remove this item?");
     if (!confirmDelete) return;
 
-    await fetch(`http://localhost:5000/user-feedback/${id}/${email}`, {
-      method: "DELETE",
-    });
+    await fetch(
+      `https://server-orcin-sigma.vercel.app/user-feedback/${id}/${email}`,
+      {
+        method: "DELETE",
+      }
+    );
 
     setProducts(products.filter((p) => p._id !== id));
     router.refresh();
@@ -38,7 +41,9 @@ const CartPage = () => {
 
   return (
     <div className="mx-auto  p-4 max-w-7xl">
-      <h1 className="text-3xl font-bold mb-6 text-center md:text-left">My Cart</h1>
+      <h1 className="text-3xl font-bold mb-6 text-center md:text-left">
+        My Cart
+      </h1>
 
       {products.length === 0 ? (
         <NoItems />
