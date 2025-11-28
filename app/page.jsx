@@ -3,13 +3,9 @@ import Newsletter from "./componetns/NewsLater";
 import ProductsCard from "./componetns/Card";
 
 export default async function Home() {
-  const res = await fetch(
-    "https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/products",
-    {
-      cache: "no-store",
-    }
-  );
+  const res = await fetch("https://my-next-server-phi.vercel.app/products");
   const products = await res.json();
+  console.log(products);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">

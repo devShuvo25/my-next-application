@@ -40,7 +40,7 @@ const ProductsCard = ({ product }) => {
         if (result.isConfirmed) {
           try {
             const res = await fetch(
-              `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/user/${_id}`,
+              `https://my-next-server-phi.vercel.app/user/${_id}`,
               {
                 method: "POST",
                 headers: {

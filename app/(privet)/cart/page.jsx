@@ -11,31 +11,53 @@ const CartPage = () => {
   const email = data?.user?.email;
   const router = useRouter();
 
+  // Fetch products for the logged-in user
+  const fetchProducts = async () => {
+    if (!email) return;
+    try {
+      const res = await fetch(
+        `https://my-next-server-phi.vercel.app/my-products?email=${email}`,
+        {
+          cache: "no-store",
+        }
+      );
+      const data = await res.json();
+      setProducts(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
-    fetch(
-      `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/my-products?email=${email}`,
-      {
-        cache: "no-store",
-      }
-    )
-      .then((res) => res.json())
-      .then((data) => setProducts(data));
+    fetchProducts();
   }, [email]);
 
+  // Handle removing a product
   const handleRemove = async (id) => {
     const confirmDelete = window.confirm("Remove this item?");
     if (!confirmDelete) return;
 
-    await fetch(
-      `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/user-feedback/${id}/${email}`,
-      {
-        method: "DELETE",
-      }
-    );
+    try {
+      const res = await fetch(
+        `https://my-next-server-phi.vercel.app/user-feedback/${id}/${email}`,
+        {
+          method: "DELETE",
+        }
+      );
+      const data = res.json();
+      console.log(data)
 
-    setProducts(products.filter((p) => p._id !== id));
-    router.refresh();
-    window.dispatchEvent(new Event("cart-changed"));
+      if (!res.ok) throw new Error("Failed to delete");
+
+      // Update local state immediately
+      setProducts((prev) => prev.filter((p) => p._id !== id));
+
+      // Dispatch event so Navbar updates instantly
+      window.dispatchEvent(new Event("cart-changed"));
+    } catch (err) {
+      console.error(err);
+      alert("Failed to remove product");
+    }
   };
 
   const handleBuyNow = (item) => {
@@ -43,7 +65,7 @@ const CartPage = () => {
   };
 
   return (
-    <div className="mx-auto  p-4 max-w-7xl">
+    <div className="mx-auto p-4 max-w-7xl">
       <h1 className="text-3xl font-bold mb-6 text-center md:text-left">
         My Cart
       </h1>
@@ -51,28 +73,30 @@ const CartPage = () => {
       {products.length === 0 ? (
         <NoItems />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-4">
           {products.map((item) => (
             <div
               key={item._id}
-              className="bg-white rounded-xl p-4 flex flex-col md:flex-row items-center md:items-start justify-between shadow-sm"
+              className="bg-white rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-4"
             >
-              <div className="flex items-center gap-4 w-full md:w-auto">
+              {/* Image & Details */}
+              <div className="flex items-center gap-4 flex-1">
                 <Image
                   src={item.image}
-                  width={90}
-                  height={90}
-                  className="rounded-lg object-cover w-full max-w-[90px] h-auto"
+                  width={100}
+                  height={100}
+                  className="rounded-lg object-cover w-24 h-24"
                   alt={item.title}
                 />
-                <div className="mt-2 md:mt-0">
+                <div>
                   <h2 className="text-xl font-semibold">{item.title}</h2>
                   <p className="text-gray-600 text-sm">{item.category}</p>
                   <p className="font-bold text-primary mt-1">${item.price}</p>
                 </div>
               </div>
 
-              <div className="w-full flex justify-between gap-2 mt-4 md:mt-0">
+              {/* Buttons */}
+              <div className="flex flex-col md:flex-row md:justify-end gap-3 w-full md:w-auto">
                 <button
                   onClick={() => handleBuyNow(item)}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg w-full md:w-auto"
@@ -94,18 +118,22 @@ const CartPage = () => {
 
       {/* Cart Summary */}
       {products.length > 0 && (
-        <div className="mt-8 border-t pt-4">
+        <div className="mt-10 bg-white shadow-md p-6 rounded-xl">
           <h2 className="text-xl font-bold">Order Summary</h2>
-          <p className="text-lg mt-2">
-            Total Items: <strong>{products.length}</strong>
-          </p>
-          <p className="text-lg mt-1">
-            Total Price:{" "}
-            <strong className="text-primary">
-              ${products.reduce((sum, p) => sum + p.price, 0).toFixed(2)}
-            </strong>
-          </p>
-          <button className="mt-4 px-6 py-3 bg-green-600 text-white rounded-lg text-lg w-full md:w-auto">
+
+          <div className="mt-4 space-y-2 text-lg">
+            <p>
+              Total Items: <strong>{products.length}</strong>
+            </p>
+            <p>
+              Total Price:{" "}
+              <strong className="text-primary">
+                ${products.reduce((sum, p) => sum + p.price, 0).toFixed(2)}
+              </strong>
+            </p>
+          </div>
+
+          <button className="mt-5 px-6 py-3 bg-green-600 text-white rounded-lg text-lg w-full">
             Proceed to Checkout
           </button>
         </div>

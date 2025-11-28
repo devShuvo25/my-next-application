@@ -5,7 +5,7 @@ import Image from "next/image";
 export default async function ProductDetails({ params }) {
   const { _id } = await params;
   const res = await fetch(
-    `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/current-product/${_id}`,
+    `https://my-next-server-phi.vercel.app/current-product/${_id}`,
     {
       cache: "no-store",
     }

@@ -34,7 +34,7 @@ const From = ({ _id, feedback }) => {
         if (result.isConfirmed) {
           try {
             const res = await fetch(
-              `https://server-shuvomallik999-5115-shuvo-malliks-projects.vercel.app/user-feedback/${_id}`,
+              `https://my-next-server-phi.vercel.app/user-feedback/${_id}`,
               {
                 method: "POST",
                 headers: {
